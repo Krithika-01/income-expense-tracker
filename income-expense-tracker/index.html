@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Track your income, expenses and balance in one simple place.">
+  <title>PennyTrack | Income & Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="PennyTrack home"><span class="brand-icon">₹</span> PennyTrack</a>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch color theme">☾ <span>Dark mode</span></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">YOUR MONEY, MADE CLEAR</p>
+        <h1>Income & Expense Tracker</h1>
+        <p class="subtitle">Keep track of what comes in and what goes out.</p>
+      </div>
+      <div class="today-pill" id="todayLabel">Today</div>
+    </section>
+
+    <section class="summary-grid" aria-label="Financial summary">
+      <article class="summary-card income-card">
+        <div class="summary-top"><span>Total income</span><span class="summary-icon">↗</span></div>
+        <p class="summary-value" id="totalIncome">₹0.00</p>
+        <p class="summary-note">Money received</p>
+      </article>
+      <article class="summary-card expense-card">
+        <div class="summary-top"><span>Total expenses</span><span class="summary-icon">↘</span></div>
+        <p class="summary-value" id="totalExpense">₹0.00</p>
+        <p class="summary-note">Money spent</p>
+      </article>
+      <article class="summary-card balance-card">
+        <div class="summary-top"><span>Current balance</span><span class="summary-icon">₹</span></div>
+        <p class="summary-value" id="balance">₹0.00</p>
+        <p class="summary-note">Income minus expenses</p>
+      </article>
+    </section>
+
+    <div class="content-grid">
+      <section class="panel form-panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">ADD A RECORD</p><h2 id="formTitle">New transaction</h2></div>
+        </div>
+        <form id="transactionForm" novalidate>
+          <div class="field">
+            <label for="description">Description</label>
+            <input id="description" name="description" type="text" placeholder="e.g. Monthly allowance" maxlength="60" required>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="amount">Amount (₹)</label>
+              <input id="amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+            </div>
+            <div class="field">
+              <label for="type">Type</label>
+              <select id="type" name="type" required>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="category">Category</label>
+              <select id="category" name="category" required>
+                <option value="">Choose category</option>
+                <option>Salary</option><option>Allowance</option><option>Food</option>
+                <option>Travel</option><option>Shopping</option><option>Bills</option>
+                <option>Education</option><option>Health</option><option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="date">Date</label>
+              <input id="date" name="date" type="date" required>
+            </div>
+          </div>
+          <p class="form-error" id="formError" role="alert" aria-live="polite"></p>
+          <div class="form-actions">
+            <button class="primary-button" id="submitButton" type="submit">＋ Add transaction</button>
+            <button class="text-button hidden" id="cancelEdit" type="button">Cancel edit</button>
+          </div>
+        </form>
+        <div class="tip-box"><span>✦</span><p>Your records are saved in this browser automatically.</p></div>
+      </section>
+
+      <section class="panel transactions-panel">
+        <div class="transactions-heading">
+          <div><p class="eyebrow">YOUR ACTIVITY</p><h2>Transactions</h2></div>
+          <span class="count-badge" id="transactionCount">0 records</span>
+        </div>
+        <div class="filters">
+          <label class="sr-only" for="filterType">Filter transactions</label>
+          <select id="filterType">
+            <option value="all">All transactions</option>
+            <option value="income">Income only</option>
+            <option value="expense">Expenses only</option>
+          </select>
+          <label class="sr-only" for="searchInput">Search transactions</label>
+          <input id="searchInput" type="search" placeholder="Search transactions...">
+        </div>
+        <div id="transactionList" class="transaction-list" aria-live="polite">
+          <div class="empty-state"><div class="empty-icon">▤</div><h3>No transactions yet</h3><p>Add your first income or expense to get started.</p></div>
+        </div>
+        <div class="list-footer">
+          <button class="secondary-button" id="exportButton" type="button">↓ Export CSV</button>
+          <button class="clear-button" id="clearButton" type="button">Clear all</button>
+        </div>
+      </section>
+    </div>
+    <footer class="footer">Made to make money tracking simpler. <span>© <span id="year"></span> PennyTrack</span></footer>
+  </main>
+</body>
+</html>
